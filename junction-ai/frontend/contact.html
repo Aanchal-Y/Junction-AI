@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Junction AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora__layer aurora__layer--1"></div>
+  <div class="aurora__layer aurora__layer--2"></div>
+  <div class="grain"></div>
+</div>
+
+<div id="navSlot"></div>
+
+<section class="page">
+  <div class="section__head" style="margin-bottom: 32px;">
+    <div class="section__eyebrow">◇  Contact</div>
+    <h1 class="section__title">Talk to <em>us.</em></h1>
+  </div>
+
+  <div class="contact-grid">
+    <div class="info-card">
+      <h3>Get in <em style="font-style:italic; background: linear-gradient(135deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent;">touch</em></h3>
+      <p style="color: var(--ink-dim); font-size: 14px;">Pilots, integrations, demos — drop us a line.</p>
+      <ul class="info-list">
+        <li>
+          <span class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+          </span>
+          hello@junction.ai
+        </li>
+        <li>
+          <span class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          +91 98765 43210
+        </li>
+        <li>
+          <span class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          Pune, Maharashtra, IN
+        </li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>Send a <em style="font-style:italic; background: linear-gradient(135deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent;">message</em></h3>
+      <form id="contactForm" style="margin-top: 16px;">
+        <div class="field" data-field="name">
+          <label class="field__label">Your name</label>
+          <input class="field__input" name="name" placeholder="Jane" required>
+          <div class="field__error">Please enter your name</div>
+        </div>
+        <div class="field" data-field="email">
+          <label class="field__label">Email</label>
+          <input class="field__input" name="email" type="email" placeholder="jane@example.com" required>
+          <div class="field__error">Invalid email</div>
+        </div>
+        <div class="field" data-field="message">
+          <label class="field__label">Message</label>
+          <textarea class="field__input" name="message" rows="4" placeholder="Tell us about your traffic problem…" required></textarea>
+          <div class="field__error">Please add a message</div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">✦  Junction AI  ·  © 2025</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/navbar.js"></script>
+<script>
+  document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    Toast.success("Message received — we'll be in touch ✦");
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

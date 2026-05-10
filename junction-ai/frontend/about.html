@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Junction AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora__layer aurora__layer--1"></div>
+  <div class="aurora__layer aurora__layer--2"></div>
+  <div class="grain"></div>
+</div>
+
+<div id="navSlot"></div>
+
+<section class="page">
+  <div class="section__head" style="margin-bottom: 32px;">
+    <div class="section__eyebrow">◇  About</div>
+    <h1 class="section__title">Built for cities that<br><em>refuse to wait.</em></h1>
+  </div>
+
+  <div class="prose">
+    <p>
+      Junction AI is a real-time, multi-city junction optimization platform. It pulls live
+      flow data from TomTom, computes adaptive signal phases with a Webster-derived
+      algorithm, and forecasts congestion fifteen minutes ahead — all without
+      replacing a single piece of street hardware.
+    </p>
+    <p>
+      The platform was designed around three convictions: that traffic systems should
+      <em>react</em> in seconds, not cycles; that operators deserve interfaces as crisp as
+      the decisions they're making; and that emergency vehicles should never sit at red.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat"><b>6</b><span>Cities</span></div>
+      <div class="stat"><b>36</b><span>Junctions</span></div>
+      <div class="stat"><b>43%</b><span>Wait reduction</span></div>
+      <div class="stat"><b>3</b><span>AI models</span></div>
+    </div>
+
+    <h2>Our mission</h2>
+    <p>
+      To collapse the time between traffic <em>changing</em> and signals <em>responding</em>.
+      Drivers spend a lifetime at red lights — Junction AI exists to give some of those
+      hours back, junction by junction.
+    </p>
+
+    <h2>What's under the hood</h2>
+    <p>
+      Flask handles the API. TomTom delivers flow data. A Webster-style optimizer assigns
+      green time proportional to demand, biased toward whichever direction is heaviest.
+      Exponential smoothing plus linear-trend forecasting projects 5-, 10-, and 15-minute
+      density. Emergency pre-emption holds opposing approaches on red until the green
+      wave clears.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">✦  Junction AI  ·  © 2025</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/navbar.js"></script>
+</body>
+</html>

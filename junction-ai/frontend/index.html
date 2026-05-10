@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junction AI · Smarter Junctions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora__layer aurora__layer--1"></div>
+  <div class="aurora__layer aurora__layer--2"></div>
+  <div class="aurora__layer aurora__layer--3"></div>
+  <div class="grain"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+<div id="navSlot"></div>
+
+<section class="hero">
+  <div class="hero__orb hero__orb--1"></div>
+  <div class="hero__orb hero__orb--2"></div>
+
+  <span class="hero__eyebrow">
+    <span class="dot dot--live"></span>
+    Live · 6 cities · 36 junctions
+  </span>
+  <h1 class="hero__title">Smarter junctions,<br><em>fewer queues.</em></h1>
+  <p class="hero__sub">
+    Adaptive AI signal control, real-time congestion forecasting, and emergency
+    pre-emption — all on one screen.
+  </p>
+  <div class="hero__cta">
+    <a href="/signup" class="btn btn--primary btn--lg">
+      Get started
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="/dashboard" class="btn btn--ghost btn--lg" id="ctaDashboard">View dashboard</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div class="section__eyebrow">◇  Capabilities</div>
+    <h2 class="section__title">Everything a city needs,<br><em>nothing it doesn't.</em></h2>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Live detection</h3>
+      <p>TomTom flow data on every approach, refreshed every few seconds.</p>
+    </div>
+    <div class="feature feature--cyan">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+      </div>
+      <h3>Adaptive timing</h3>
+      <p>Webster-derived AI optimization recomputes phases every cycle.</p>
+    </div>
+    <div class="feature feature--pink">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 L4 14 h7 L9 22 l9-12 h-7 z"/></svg>
+      </div>
+      <h3>Emergency priority</h3>
+      <p>One-tap green-wave for ambulances, fire, and police.</p>
+    </div>
+    <div class="feature feature--gold">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><polyline points="7 14 11 10 15 14 21 8"/></svg>
+      </div>
+      <h3>15-min forecast</h3>
+      <p>Exponential smoothing + linear trend predict congestion ahead.</p>
+    </div>
+    <div class="feature">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3>Multi-city map</h3>
+      <p>Switch between Pune, Mumbai, Bangalore, Chennai, Delhi, Hyderabad.</p>
+    </div>
+    <div class="feature feature--cyan">
+      <div class="feature__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.39 0 4.55.93 6.16 2.45"/></svg>
+      </div>
+      <h3>AI recommendations</h3>
+      <p>Each junction gets a confidence-scored plan with reasoning.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2 class="section__title" style="margin-bottom:14px;">Ready to <em>command</em> your traffic?</h2>
+  <p style="color:var(--ink-dim); margin-bottom:24px;">Sign up free · no credit card · uses your TomTom key</p>
+  <a href="/signup" class="btn btn--primary btn--lg">Begin →</a>
+</div>
+
+<footer class="footer">
+  ✦  Junction AI  ·  © 2025  ·  Built with Flask + TomTom
+</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/navbar.js"></script>
+<script>
+  // CTA: route based on auth
+  document.addEventListener("DOMContentLoaded", () => {
+    const cta = document.getElementById("ctaDashboard");
+    if (cta && !Auth.isAuthed()) cta.href = "/login?next=/dashboard";
+  });
+
+  // Subtle particles
+  (function() {
+    const c = document.getElementById("particles");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    let w, h, particles;
+    function resize() {
+      w = c.width = window.innerWidth;
+      h = c.height = window.innerHeight;
+    }
+    function reset() {
+      particles = Array.from({length: 60}, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.15,
+        r: Math.random() * 1.4 + 0.3,
+      }));
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const isLight = document.documentElement.dataset.theme === "light";
+      const baseColor = isLight ? "124, 58, 237" : "167, 139, 250";
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.fillStyle = `rgba(${baseColor}, 0.6)`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    resize(); reset(); frame();
+    window.addEventListener("resize", () => { resize(); reset(); });
+  })();
+</script>
+</body>
+</html>
